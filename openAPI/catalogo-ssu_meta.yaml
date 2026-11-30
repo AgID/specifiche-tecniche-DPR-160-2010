@@ -352,7 +352,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -609,7 +609,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -669,7 +669,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
         - name: municipality
           in: path
           description: identificativo del comune necessario a determinare l'amministrazione competente
@@ -724,7 +724,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -774,7 +774,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
         - in: path
           name: municipality
           description:   parametro di filtering sul comune richiesto
@@ -840,7 +840,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -891,7 +891,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -942,7 +942,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -992,7 +992,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -1042,7 +1042,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -1098,7 +1098,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -1433,7 +1433,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -1482,7 +1482,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+            pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
 
       responses:
         "200":
@@ -2629,7 +2629,7 @@ components:
         version:
           title: versione dell'ufficio dell'amministrazione 
           type: string
-          pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+          pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
         description:
             title: descrizione dell'amministrazione
             type: string 
