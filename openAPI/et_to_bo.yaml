@@ -207,6 +207,7 @@ paths:
                                 - $ref: "#/components/schemas/CdssNotifyMessage"
                                 - $ref: "#/components/schemas/TransferNotifyMessage"
                                 - $ref: "#/components/schemas/ReopenProceedingNotification"
+                                - $ref: "#/components/schemas/UpdateInstanceDescriptorNotification"
                 required: true
             responses:
                 "200":
@@ -1006,6 +1007,25 @@ components:
                             document:
                                 $ref: "#/components/schemas/Document"
         
+        UpdateInstanceDescriptorNotification:
+            type: object
+            required:
+                - cui
+                - instance_descriptor_version
+                - event
+            properties:
+                cui:
+                    $ref: "#/components/schemas/cui"
+                instance_descriptor_version:
+                    type: string
+                event:
+                    type: string
+                    enum:
+                        - InstanceDescriptorUpdated
+                updateReason:
+                    title: Inserire la motivazione dell'aggiornamento dell'Instance Descriptor
+                    type: string
+
         OutcomeMessage:
             type: object
             allOf:
@@ -1055,7 +1075,7 @@ components:
             type: object
             required:
               - event
-              - requester_administration
+              - receiver_administration
             allOf:
               - $ref: "#/components/schemas/TransferMessage"
             properties:
@@ -1063,9 +1083,17 @@ components:
                 type: string
                 enum:
                   - generic_communication
-              requester_administration:
-                title: amministrazione richiedente
+              receiver_administration:
+                title: amministrazione ricevente
                 $ref: "#/components/schemas/AdministrationSchema"
+              usecase_proceeding:
+                  title: codice della fattispecie presente nel Catalogo
+                  type: string
+                  minLength: 1
+              notes:
+                  title: eventuali note aggiuntive alla comunicazione
+                  type: string
+                  minLength: 1
     
         CdsNotifyMessage:
             allOf:

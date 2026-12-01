@@ -236,6 +236,9 @@ components:
                 uuid:
                     title: UUID chiave del CUI
                     type: string
+                version:
+                    title: versione specifiche
+                    type: string
         
         AuditMessage:
             type: object
@@ -452,7 +455,7 @@ components:
           properties:
             version:          
               title: numero versione del descrittore
-              type: integer
+              type: string
             
             cui:          
               "$ref": "#/components/schemas/cui"
@@ -527,6 +530,12 @@ components:
                   - AUTORIZZAZIONE
                   - PROVVEDIMENTO-CONDIZIONATO
                   - SCIA-CONDIZIONATA
+                  - CERS
+                  - WF-SEMPLIFICATO-SCIA
+                  - WF-SEMPLIFICATO-AUTORIZZAZIONE
+                  - WF-SEMPLIFICATO-SCIA-CONDIZIONATA
+                  - WF-SEMPLIFICATO-PROVVEDIMENTO-CONDIZIONATO
+                  - WF-SEMPLIFICATO-CERS
                   
                 version:              
                   title: version del workflow del regime amministrativo
