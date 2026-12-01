@@ -823,7 +823,7 @@ paths:
       tags:
         - UseCases
 
-  /usecase-proceedings/{usecase_proceedings_id}/{usecase_proceedings_version}/usecase-proceedings:
+  /usecase-proceedings/{usecase_proceedings_id}/{usecase_proceedings_version}/usecase-proceedings/{municipality}:
     get:
       description: |
         Recupero elenco delle fattispecie relazionate a una data fattispecie
