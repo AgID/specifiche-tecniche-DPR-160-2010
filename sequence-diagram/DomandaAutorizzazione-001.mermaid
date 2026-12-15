@@ -287,8 +287,10 @@ sequenceDiagram
 
                     B ->> C: audit(cui,cds_decisoria_convened)
                     C -->> B: ack
-                    B ->> E: notify(cui, instance_descriptor_version, cds_decisoria_convened)
-                    E -->> B: ack
+                    par per ogni ente terzo interessato
+                        B ->> E: notify(cui, instance_descriptor_version, cds_decisoria_convened)
+                        E -->> B: ack
+                    end
                     B ->> F: notify(cui, instance_descriptor_version, cds_decisoria_convened)
                     F -->> B: ack
                 end
