@@ -284,9 +284,13 @@ sequenceDiagram
                         end
                         B ->> C: audit(cui, end_by_observations_request_time_expired)
                     end
-                    
+
                     B ->> C: audit(cui,cds_decisoria_convened)
                     C -->> B: ack
+                    B ->> E: notify(cui, instance_descriptor_version, cds_decisoria_convened)
+                    E -->> B: ack
+                    B ->> F: notify(cui, instance_descriptor_version, cds_decisoria_convened)
+                    F -->> B: ack
                 end
 
                 alt integrazione non richiesta, oppure richiesta e istanza integrata nei tempi dal presentatore
