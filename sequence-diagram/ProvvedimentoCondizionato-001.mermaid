@@ -203,25 +203,14 @@ sequenceDiagram
                 C -->> B: ack              
             else impresa avviata nei tempi concessi dal provvedimento e KO sopralluogo
                 par per ogni ente terzo interessato AND almeno un esito che revoca il provvedimento condizionato
-                    alt 
-                        E ->> B: send_conclusions(DefinitiveProvisionGranted)
-                        B -->> E: ack   
-                        opt 
-                            B ->> E: request_instance_document(cui, resource_id)
-                            E -->> B: instanceDocument 
-                        end                 
-                        E ->> C: audit(cui,conditional_provision_granted_from_<ET>)
-                        C -->> E: ack
-                    else 
-                        E ->> B: send_conclusions(ConditionalProvisionRescinded)
-                        B -->> E: ack    
-                        opt 
-                            B ->> E: request_instance_document(cui, resource_id)
-                            E -->> B: instanceDocument 
-                        end                
-                        E ->> C: audit(cui,conditional_provision_rescinded_from_<ET>)
-                        C -->> E: ack
-                    end
+                    E ->> B: send_conclusions(ConditionalProvisionRescinded)
+                    B -->> E: ack    
+                    opt 
+                        B ->> E: request_instance_document(cui, resource_id)
+                        E -->> B: instanceDocument 
+                    end                
+                    E ->> C: audit(cui,conditional_provision_rescinded_from_<ET>)
+                    C -->> E: ack
                 end
                 B ->> C: revoke_permit_document(cui)
                 C -->> B: ack
@@ -263,25 +252,14 @@ sequenceDiagram
             end
         else diniego del provvedimento condizionato
             par per ogni ente terzo interessato AND almeno una richiesta per il diniego del provvedimento condizionato
-                alt 
-                    E ->> B: send_conditional_provision(ConditionalProvisionGranted)
-                    B -->> E: ack
-                    opt 
-                        B ->> E: request_instance_document(cui, resource_id)
-                        E -->> B: instanceDocument 
-                    end
-                    E ->> C: audit(cui,conditional_provision_granted_from_<ET>)
-                    C -->> E: ack
-                else 
-                    E ->> B: send_conclusions(ConditionalProvisionDenied)
-                    B -->> E: ack
-                    opt 
-                        B ->> E: request_instance_document(cui, resource_id)
-                        E -->> B: instanceDocument 
-                    end
-                    E ->> C: audit(cui,conditional_provision_denied_from_<ET>)
-                    C -->> E: ack
+                E ->> B: send_conclusions(ConditionalProvisionDenied)
+                B -->> E: ack
+                opt 
+                    B ->> E: request_instance_document(cui, resource_id)
+                    E -->> B: instanceDocument 
                 end
+                E ->> C: audit(cui,conditional_provision_denied_from_<ET>)
+                C -->> E: ack
             end
             B ->> C: revoke_permit_document(cui)
             C -->> B: ack
