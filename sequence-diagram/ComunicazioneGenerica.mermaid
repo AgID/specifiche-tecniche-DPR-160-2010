@@ -1,8 +1,8 @@
 sequenceDiagram
     autonumber
       
-    actor P as Presentatore
-    participant F as FrontOffice
+    actor P as Presentatore  
+    participant F as FrontOffice 
     participant B as BackOffice
     participant E as EnteTerzo
     participant C as Catalogo SSU
@@ -10,8 +10,8 @@ sequenceDiagram
    
     Note over P,E: istanza presentata e processo in corso
 
-    Note over P,E: Possibile comunicazione tra SUAP ed ET o tra ET
-    opt Comunicazione generica da tra BO ed ET. Lo stesso flusso si applica tra ET ed ET
+    Note over P,E: Possibile comunicazione tra SUAP ed ET
+    opt Comunicazione generica da tra BO(A) ed ET(B)
         
         loop Inizio scambio di comunicazioni
             opt        
