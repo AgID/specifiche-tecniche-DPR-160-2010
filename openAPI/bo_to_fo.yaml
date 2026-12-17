@@ -967,6 +967,7 @@ components:
                     enum: 
                         - application/pdf
                         - application/pkcs7-mime
+                        - application/xml
                 file_size:
                     description: dimensione del file
                     type: integer
