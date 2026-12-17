@@ -961,9 +961,11 @@ components:
                 - integration_requested
                 - ended_by_integration_time_expired
                 - integrated
+                - not_integrated
                 - conformation_requested
                 - ended_by_conformation_time_expired
                 - conformated
+                - not_conformated
                 - cdss_convened
                 - cdsa_convened
                 - instance_transferred
