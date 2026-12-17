@@ -840,7 +840,7 @@ components:
             type: object
             additionalProperties: false
             required:
-              - name
+              - filename
               - mime_type
               - resource_id
               - document_classification_coding
@@ -1002,7 +1002,6 @@ components:
             required:
                 - cui
                 - instance_descriptor_version
-                - event
                 - c_fiscale_impresa
             properties:
                 cui:
@@ -1039,6 +1038,8 @@ components:
         
         ImpedimentsMessage:
             type: object
+            required:
+                - event
             allOf:
                 - $ref: "#/components/schemas/TransferMessage"
             properties:
@@ -1069,7 +1070,6 @@ components:
                         - end_by_suspension_requested
                         - end_by_positive_outcome
                         - end_by_negative_outcome
-                        - end_by_integration_time_expired
                         - positive_cds_preliminary_resolution
                         - negative_cds_preliminary_resolution
                 c_fiscale_impresa:
