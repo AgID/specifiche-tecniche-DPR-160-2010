@@ -31,7 +31,6 @@ paths:
         "200": { $ref: "#/components/responses/OKRequest" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -105,7 +104,6 @@ paths:
         "200": { $ref: "#/components/responses/OKRequest" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -130,7 +128,6 @@ paths:
         "200": { $ref: "#/components/responses/OKRequest" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -155,7 +152,6 @@ paths:
         "200": { $ref: "#/components/responses/OKRequest" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -180,7 +176,6 @@ paths:
         "200": { $ref: "#/components/responses/OKRequest" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -221,7 +216,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
-        "428": { $ref: "#/components/responses/PreconditionRequired" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
       security:
@@ -306,45 +300,71 @@ components:
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     NotFound:
       description: Risorsa non trovata
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     Conflict:
       description: conflitto sulla risorsa, la richiesta non può essere elaborata a causa di un conflitto nello stato coerente della risorsa
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     PreconditionFailed:
       description: Precondizione fallita (es. If-Match)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
       headers:
         Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     PreconditionRequired:
       description: Precondizione richiesta (es. If-Match mancante)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     RangeNotSatisfiable:
       description: Range non soddisfacibile
+      content:
+          application/json:
+              schema:
+                  $ref: "#/components/schemas/Error"
       headers:
-        Content-Range:
-          description: Range atteso
-          schema: { type: string, example: "bytes */47022" }
+          Agid-JWT-Signature:
+              $ref: "#/components/headers/Agid-JWT-Signature"
+          Content-Range:
+              description: lunghezza attuale della rappresentazione selezionata
+              schema:
+                  type: string
+                  example: bytes */47022
 
     ServerError:
       description: Errore interno
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
     ServiceUnavailable:
       description: Servizio non disponibile
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+      headers:
+        Agid-JWT-Signature: { $ref: "#/components/headers/Agid-JWT-Signature" }
 
   # ---------- SCHEMAS ----------
   schemas:
@@ -391,8 +411,20 @@ components:
     ChainContext:
       type: object
       description: Contesto ricorsivo ET→ET
-      required: [ chain_id, cui, parent_et ]
+      required: [cui, code, requester_administration, receiving_administration, chain_id, depth, parent_et]
       properties:
+        cui:
+          $ref: "#/components/schemas/cui"
+        code:
+          type: string
+          minLength: 1
+          description: Codice della fattispecie di riferimento
+        requester_administration:
+          description: amministrazione mittente
+          $ref: "#/components/schemas/AdministrationSchema"
+        receiving_administration:
+          description: amministrazione destinatario
+          $ref: "#/components/schemas/AdministrationSchema"
         chain_id:
           type: string
           minLength: 1
@@ -401,8 +433,6 @@ components:
           type: integer
           minimum: 1
           description: Livello ricorsivo (0=SUAP→ET, 1=primo ET-figlio, etc.)
-        cui:
-          $ref: "#/components/schemas/cui"
         parent_et:
           $ref: "#/components/schemas/AdministrationSchema"
 
@@ -412,14 +442,16 @@ components:
       description: Indice delle risorse allegate all'istanza
       items:
         type: object
-        required: [ code, ref, description, resource_id, hash, alg_hash ]
+        required: [ usec_code, usec_version, ref, description, resource_id, hash, alg_hash ]
         properties:
-          code: { type: string }
+          usec_code: { type: string }
+          usec_version: { type: string }
           ref:  { type: string }
           description: { type: string }
           resource_id: { type: string }
           filename: { type: string }
           file_size: { type: integer }
+          mime_type: { type: string }
           hash: { type: string }
           alg_hash: { type: string, enum: [ S256, S384, S512 ] }
 

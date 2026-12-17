@@ -150,6 +150,46 @@ paths:
                 - bearerAuth: []
                   Agid-JWT-Signature: []
 
+    /request_cds_istruttoria:
+        post:
+            description: Richiesta convocazione Conferenza dei Servizi Istruttoria (CdS Istruttoria) in relazione a una data instanza di procedimento
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - cui
+                                - instance_descriptor_version
+                                - requester_administration
+                            properties:
+                                cui: 
+                                    $ref: "#/components/schemas/cui"
+                                instance_descriptor_version:
+                                    type: string
+                                requester_administration:
+                                    title: amministrazione richiedente
+                                    $ref: "#/components/schemas/AdministrationSchema"
+                required: true
+            responses:
+                "200":
+                    $ref: "#/components/responses/OKRequest"
+                "400":
+                    $ref: "#/components/responses/BadRequest"
+                "401":
+                    $ref: "#/components/responses/Unauthorized"
+                "404":
+                    $ref: "#/components/responses/NotFound"
+                "409":
+                    $ref: "#/components/responses/Conflict"
+                "500":
+                    $ref: "#/components/responses/ServerError"
+                "503":
+                    $ref: "#/components/responses/ServiceUnavailable"
+            security:
+                - bearerAuth: []
+                  Agid-JWT-Signature: []
+
     /request_cdss:
         post:
             description: Richiesta convocazione Conferenza dei Servizi Sincrona (CdSS) in relazione a una data instanza di procedimento
@@ -160,10 +200,13 @@ paths:
                             type: object
                             required:
                                 - cui
+                                - instance_descriptor_version
                                 - requester_administration
                             properties:
                                 cui: 
                                     $ref: "#/components/schemas/cui"
+                                instance_descriptor_version:
+                                    type: string
                                 requester_administration:
                                     title: amministrazione richiedente
                                     $ref: "#/components/schemas/AdministrationSchema"
@@ -404,6 +447,14 @@ paths:
                     $ref: "#/components/schemas/AdministrationSchema"
                   document:
                     $ref: "#/components/schemas/Document"
+                  usecase_proceeding:
+                      title: codice della fattispecie presente nel Catalogo
+                      type: string
+                      minLength: 1
+                  notes:
+                      title: eventuali note aggiuntive alla comunicazione
+                      type: string
+                      minLength: 1
           required: true
         responses:
             "200":
