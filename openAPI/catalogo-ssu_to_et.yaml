@@ -489,9 +489,11 @@ components:
                 - integration_requested
                 - ended_by_integration_time_expired
                 - integrated
+                - not_integrated
                 - conformation_requested
                 - ended_by_conformation_time_expired
                 - conformated
+                - not_conformated
                 - cdss_convened
                 - cdsa_convened
                 - instance_transferred
@@ -500,6 +502,7 @@ components:
                 - ended_by_positive_outcome
                 - ended_by_negative_outcome
                 - ended_by_submitter_cancel_requested
+                - minutes_cdss_trasmission
                 
               timestamp:                
                 title: timestamp del cambiamento di stato
