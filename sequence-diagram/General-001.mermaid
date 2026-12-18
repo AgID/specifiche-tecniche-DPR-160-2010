@@ -2,11 +2,11 @@ sequenceDiagram
     autonumber
     
     participant CU as ComUnica
-    actor P as Presentatore    
+    actor P as Presentatore
     participant F as FrontOffice SUAP
-    participant C as Catalogo SSU    
-    participant B as BackOffice SUAP    
-    actor O as Operatore SUAP    
+    participant C as Catalogo SSU
+    participant B as BackOffice SUAP
+    actor O as Operatore SUAP
    
     note over P,C: procedimenti individuati
     note over F,C: Metadati procedimenti recuperati
@@ -95,7 +95,7 @@ sequenceDiagram
             F -->> B: instanceDocument
             end
             B ->> C: audit(cui,corrected_instance_retrived)
-            C -->> B: ack           
+            C -->> B: ack
         end
     end
     O -) B: lookup_instance(cui)
@@ -109,11 +109,16 @@ sequenceDiagram
         end
         B ->> F: notify(cui, instance_descriptor_version, end_by_instance_refused)
         F -->> B: ack
-        F -) P: instanceRefused            
+        F -) P: instanceRefused
         B ->> C: audit(cui,end_by_instance_refused)
-        C -->> B: ack                        
+        C -->> B: ack
     else admissibility OK
-        
+
+    opt il BO vuole cambiare il workflow, prima dell'invio verso gli ET
+        B ->> C: change_workflow(cui, workflow)
+        C -->> B: instanceDescriptor
+    end
+
     Note over B,F: istanza procedibile
-       
+
 end
