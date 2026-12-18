@@ -114,13 +114,13 @@ sequenceDiagram
             ET1->>SUAP: request_integration (propagata a SUAP)
             SUAP -->> ET1: ack
             alt Documenti pervenuti
-                SUAP->>ET1: send_instance(SendInstanceRequest)
+                SUAP->>ET1: send_instance_updated_documents(SendInstanceRequest)
                 ET1 -->> SUAP: ack
-                ET1->>ET2: send_instance(chain_id=CH-123, depth=1, cui, parent_et=ET1)
+                ET1->>ET2: send_instance_updated_documents(chain_id=CH-123, depth=1, cui, parent_et=ET1)
                 ET2 -->> ET1: ack
                 opt
                     loop per ogni ente nella chain
-                        ET2->>ETn: send_instance(chain_id=CH-123, depth=2, cui, parent_et=CUI_ET2)
+                        ET2->>ETn: send_instance_updated_documents(chain_id=CH-123, depth=2, cui, parent_et=CUI_ET2)
                         ETn -->> ET2: ack
                     end
                 end
@@ -166,13 +166,13 @@ sequenceDiagram
             ET1->>SUAP: request_conformation (propagata a SUAP)
             SUAP -->> ET1: ack
             alt Documenti pervenuti
-                SUAP->>ET1: send_instance(SendInstanceRequest)
+                SUAP->>ET1: send_instance_updated_documents(SendInstanceRequest)
                 ET1 -->> SUAP: ack
-                ET1->>ET2: send_instance(chain_id=CH-123, depth=1, cui, parent_et=ET1)
+                ET1->>ET2: send_instance_updated_documents(chain_id=CH-123, depth=1, cui, parent_et=ET1)
                 ET2 -->> ET1: ack
                 opt
                     loop per ogni ente nella chain
-                        ET2->>ETn: send_instance(chain_id=CH-123, depth=2, cui, parent_et=CUI_ET2)
+                        ET2->>ETn: send_instance_updated_documents(chain_id=CH-123, depth=2, cui, parent_et=CUI_ET2)
                         ETn -->> ET2: ack
                     end
                 end
