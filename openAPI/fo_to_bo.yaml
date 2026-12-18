@@ -477,7 +477,7 @@ components:
                 version:
                     title: versione dell'ufficio dell'amministrazione 
                     type: string
-                    pattern: "[0-9]{2}.[0-9]{2}.[0-9]{2}"
+                    pattern: ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$
                 description:
                     title: descrizione dell'amministrazione
                     type: string
